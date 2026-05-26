@@ -1,0 +1,116 @@
+<form
+  [formGroup]="loginForm"
+  (ngSubmit)="onSubmit()"
+  class="login-form"
+  aria-label="Login form"
+  novalidate
+>
+  <h2 class="form-heading">Login</h2>
+  <p class="form-subheading">Welcome back — sign in to your account</p>
+
+  <!-- Global Error Banner -->
+  <div class="alert alert--error" *ngIf="errorMessage" role="alert" aria-live="polite">
+    <span class="material-icons-round">error_outline</span>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Success Banner -->
+  <div class="alert alert--success" *ngIf="loginSuccess" role="status" aria-live="polite">
+    <span class="material-icons-round">check_circle</span>
+    Login successful! Redirecting...
+  </div>
+
+  <!-- Username Field -->
+  <div class="form-group" [class.form-group--error]="usernameError">
+    <label for="login-username" class="form-label">Username</label>
+    <div class="input-wrapper">
+      <span class="input-icon input-icon--left">
+        <span class="material-icons-round">person_outline</span>
+      </span>
+      <input
+        id="login-username"
+        type="text"
+        class="form-input"
+        formControlName="username"
+        placeholder="Enter username"
+        autocomplete="username"
+        [attr.aria-invalid]="!!usernameError"
+        aria-describedby="login-username-error"
+      />
+    </div>
+    <span
+      id="login-username-error"
+      class="error-message"
+      *ngIf="usernameError"
+      role="alert"
+    >
+      <span class="material-icons-round">info</span>
+      {{ usernameError }}
+    </span>
+  </div>
+
+  <!-- Password Field -->
+  <div class="form-group" [class.form-group--error]="passwordError">
+    <label for="login-password" class="form-label">Password</label>
+    <div class="input-wrapper">
+      <span class="input-icon input-icon--left">
+        <span class="material-icons-round">lock_outline</span>
+      </span>
+      <input
+        id="login-password"
+        [type]="showPassword ? 'text' : 'password'"
+        class="form-input"
+        formControlName="password"
+        placeholder="Enter password"
+        autocomplete="current-password"
+        [attr.aria-invalid]="!!passwordError"
+        aria-describedby="login-password-error"
+      />
+      <button
+        type="button"
+        class="input-icon input-icon--right input-icon--btn"
+        (click)="togglePassword()"
+        [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+      >
+        <span class="material-icons-round">{{ showPassword ? 'visibility_off' : 'visibility' }}</span>
+      </button>
+    </div>
+    <span
+      id="login-password-error"
+      class="error-message"
+      *ngIf="passwordError"
+      role="alert"
+    >
+      <span class="material-icons-round">info</span>
+      {{ passwordError }}
+    </span>
+  </div>
+
+  <!-- Forgot Password -->
+  <div class="forgot-wrapper">
+    <a href="#" class="forgot-link" aria-label="Forgot password">Forgot Password?</a>
+  </div>
+
+  <!-- Submit Button -->
+  <button
+    id="btn-login"
+    type="submit"
+    class="btn-primary"
+    [disabled]="isLoading"
+    [class.btn-primary--loading]="isLoading"
+    aria-label="Login to LMS"
+  >
+    <span class="lms-spinner" *ngIf="isLoading" aria-hidden="true"></span>
+    <span class="material-icons-round btn-icon" *ngIf="!isLoading" aria-hidden="true">login</span>
+    {{ isLoading ? 'Signing in...' : 'LOGIN' }}
+  </button>
+
+  <!-- Switch to Register -->
+  <p class="switch-text">
+    Don't have an account?
+    <button type="button" class="switch-link" (click)="router.navigate(['/auth/register'])">
+      Register
+    </button>
+  </p>
+
+</form>

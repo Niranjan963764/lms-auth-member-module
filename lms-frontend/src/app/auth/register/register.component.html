@@ -1,0 +1,191 @@
+<form
+  [formGroup]="registerForm"
+  (ngSubmit)="onSubmit()"
+  class="register-form"
+  aria-label="Registration form"
+  novalidate
+>
+  <h2 class="form-heading">Register</h2>
+  <p class="form-subheading">Create your library member account</p>
+
+  <!-- Error Banner -->
+  <div class="alert alert--error" *ngIf="errorMessage" role="alert" aria-live="polite">
+    <span class="material-icons-round">error_outline</span>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Success Banner -->
+  <div class="alert alert--success" *ngIf="successMessage" role="status" aria-live="polite">
+    <span class="material-icons-round">check_circle</span>
+    {{ successMessage }}
+  </div>
+
+  <!-- Username -->
+  <div class="form-group" [class.form-group--error]="hasError('username')">
+    <label for="reg-username" class="form-label">Username</label>
+    <div class="input-wrapper">
+      <span class="input-icon input-icon--left">
+        <span class="material-icons-round">person_outline</span>
+      </span>
+      <input
+        id="reg-username"
+        type="text"
+        class="form-input"
+        formControlName="username"
+        placeholder="Choose a username"
+        autocomplete="username"
+        [attr.aria-invalid]="hasError('username')"
+        aria-describedby="reg-username-error"
+      />
+    </div>
+    <span id="reg-username-error" class="error-message" *ngIf="hasError('username')" role="alert">
+      <span class="material-icons-round">info</span>{{ fieldError('username') }}
+    </span>
+  </div>
+
+  <!-- Password -->
+  <div class="form-group" [class.form-group--error]="hasError('password')">
+    <label for="reg-password" class="form-label">Password</label>
+    <div class="input-wrapper">
+      <span class="input-icon input-icon--left">
+        <span class="material-icons-round">lock_outline</span>
+      </span>
+      <input
+        id="reg-password"
+        [type]="showPassword ? 'text' : 'password'"
+        class="form-input"
+        formControlName="password"
+        placeholder="Min. 8 characters"
+        autocomplete="new-password"
+        [attr.aria-invalid]="hasError('password')"
+        aria-describedby="reg-password-error"
+      />
+      <button
+        type="button"
+        class="input-icon input-icon--right input-icon--btn"
+        (click)="togglePassword()"
+        [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+      >
+        <span class="material-icons-round">{{ showPassword ? 'visibility_off' : 'visibility' }}</span>
+      </button>
+    </div>
+    <span id="reg-password-error" class="error-message" *ngIf="hasError('password')" role="alert">
+      <span class="material-icons-round">info</span>{{ fieldError('password') }}
+    </span>
+  </div>
+
+  <!-- Full Name -->
+  <div class="form-group" [class.form-group--error]="hasError('fullName')">
+    <label for="reg-fullname" class="form-label">Full Name</label>
+    <div class="input-wrapper">
+      <span class="input-icon input-icon--left">
+        <span class="material-icons-round">badge</span>
+      </span>
+      <input
+        id="reg-fullname"
+        type="text"
+        class="form-input"
+        formControlName="fullName"
+        placeholder="Your full name"
+        autocomplete="name"
+        [attr.aria-invalid]="hasError('fullName')"
+        aria-describedby="reg-fullname-error"
+      />
+    </div>
+    <span id="reg-fullname-error" class="error-message" *ngIf="hasError('fullName')" role="alert">
+      <span class="material-icons-round">info</span>{{ fieldError('fullName') }}
+    </span>
+  </div>
+
+  <!-- Phone Number -->
+  <div class="form-group" [class.form-group--error]="hasError('phone')">
+    <label for="reg-phone" class="form-label">Phone Number</label>
+    <div class="input-wrapper">
+      <span class="input-icon input-icon--left">
+        <span class="material-icons-round">phone_iphone</span>
+      </span>
+      <input
+        id="reg-phone"
+        type="tel"
+        class="form-input"
+        formControlName="phone"
+        placeholder="10-15 digit phone number"
+        autocomplete="tel"
+        [attr.aria-invalid]="hasError('phone')"
+        aria-describedby="reg-phone-error"
+      />
+    </div>
+    <span id="reg-phone-error" class="error-message" *ngIf="hasError('phone')" role="alert">
+      <span class="material-icons-round">info</span>{{ fieldError('phone') }}
+    </span>
+  </div>
+
+  <!-- Email -->
+  <div class="form-group" [class.form-group--error]="hasError('email')">
+    <label for="reg-email" class="form-label">Email</label>
+    <div class="input-wrapper">
+      <span class="input-icon input-icon--left">
+        <span class="material-icons-round">mail_outline</span>
+      </span>
+      <input
+        id="reg-email"
+        type="email"
+        class="form-input"
+        formControlName="email"
+        placeholder="your@email.com"
+        autocomplete="email"
+        [attr.aria-invalid]="hasError('email')"
+        aria-describedby="reg-email-error"
+      />
+    </div>
+    <span id="reg-email-error" class="error-message" *ngIf="hasError('email')" role="alert">
+      <span class="material-icons-round">info</span>{{ fieldError('email') }}
+    </span>
+  </div>
+
+  <!-- Address -->
+  <div class="form-group" [class.form-group--error]="hasError('address')">
+    <label for="reg-address" class="form-label">Address</label>
+    <div class="input-wrapper">
+      <span class="input-icon input-icon--left">
+        <span class="material-icons-round">home_work</span>
+      </span>
+      <input
+        id="reg-address"
+        type="text"
+        class="form-input"
+        formControlName="address"
+        placeholder="Your address"
+        autocomplete="street-address"
+        [attr.aria-invalid]="hasError('address')"
+        aria-describedby="reg-address-error"
+      />
+    </div>
+    <span id="reg-address-error" class="error-message" *ngIf="hasError('address')" role="alert">
+      <span class="material-icons-round">info</span>{{ fieldError('address') }}
+    </span>
+  </div>
+
+  <!-- Submit Button -->
+  <button
+    id="btn-register"
+    type="submit"
+    class="btn-primary"
+    [disabled]="isLoading"
+    [class.btn-primary--loading]="isLoading"
+    aria-label="Register a new library account"
+  >
+    <span class="lms-spinner" *ngIf="isLoading" aria-hidden="true"></span>
+    <span class="material-icons-round btn-icon" *ngIf="!isLoading" aria-hidden="true">app_registration</span>
+    {{ isLoading ? 'Creating account...' : 'REGISTER' }}
+  </button>
+
+  <!-- Switch to Login -->
+  <p class="switch-text">
+    Already have an account?
+    <button type="button" class="switch-link" (click)="router.navigate(['/auth/login'])">
+      Login
+    </button>
+  </p>
+
+</form>

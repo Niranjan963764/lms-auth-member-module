@@ -1,0 +1,17 @@
+// =====================================================
+// Register Component SCSS
+// =====================================================
+@import '../../shared/styles/auth-form';
+
+.register-form {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+// Compact spacing for register (more fields)
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-input {
+  padding: 10px 12px 10px 42px;
+}

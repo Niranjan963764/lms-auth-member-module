@@ -1,0 +1,170 @@
+<div class="dashboard-shell" [class.sidebar-closed]="!isSidebarOpen">
+
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <aside class="sidebar" [class.sidebar--collapsed]="!isSidebarOpen" aria-label="Main navigation">
+
+    <!-- Sidebar Header -->
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="material-icons-round sidebar-logo-icon">local_library</span>
+        <span class="sidebar-logo-text" *ngIf="isSidebarOpen">LMS</span>
+      </div>
+      <button
+        class="sidebar-toggle"
+        (click)="toggleSidebar()"
+        [attr.aria-label]="isSidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'"
+        aria-controls="main-sidebar"
+      >
+        <span class="material-icons-round">{{ isSidebarOpen ? 'menu_open' : 'menu' }}</span>
+      </button>
+    </div>
+
+    <!-- Nav Items -->
+    <nav id="main-sidebar" class="sidebar-nav">
+      <ul class="nav-list" role="list">
+        <li *ngFor="let item of navItems">
+          <a
+            [routerLink]="item.route"
+            class="nav-item"
+            [class.nav-item--active]="item.active"
+            [attr.aria-current]="item.active ? 'page' : null"
+            [attr.title]="!isSidebarOpen ? item.label : null"
+          >
+            <span class="material-icons-round nav-icon">{{ item.icon }}</span>
+            <span class="nav-label" *ngIf="isSidebarOpen">{{ item.label }}</span>
+            <div class="nav-active-bar" *ngIf="item.active"></div>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+      <button class="nav-item nav-item--logout" (click)="logout()" aria-label="Logout">
+        <span class="material-icons-round nav-icon">logout</span>
+        <span class="nav-label" *ngIf="isSidebarOpen">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+  <main class="dashboard-main" id="main-content">
+
+    <!-- Top Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <h1 class="topbar-title">Dashboard</h1>
+        <span class="topbar-breadcrumb">Library Management System</span>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-time">
+          <span class="material-icons-round">schedule</span>
+          {{ currentTime | date:'EEE, d MMM · h:mm a' }}
+        </div>
+        <div class="topbar-user" *ngIf="currentUser">
+          <div class="user-avatar" aria-hidden="true">
+            {{ currentUser!.username.charAt(0).toUpperCase() }}
+          </div>
+          <div class="user-info">
+            <span class="user-name">{{ currentUser.username }}</span>
+            <span class="user-role">{{ currentUser.role }}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Body -->
+    <div class="dashboard-content">
+
+      <!-- Welcome Strip -->
+      <div class="welcome-strip">
+        <div>
+          <p class="welcome-greeting">Good {{ getGreeting() }},
+            <strong>{{ currentUser?.username || 'Librarian' }}</strong> 👋
+          </p>
+          <p class="welcome-sub">Here's what's happening in your library today.</p>
+        </div>
+        <button class="btn-outline" aria-label="Generate report">
+          <span class="material-icons-round">download</span>
+          Export Report
+        </button>
+      </div>
+
+      <!-- Summary Cards -->
+      <section aria-labelledby="summary-heading">
+        <h2 id="summary-heading" class="sr-only">Summary statistics</h2>
+        <div class="cards-grid">
+          <div
+            class="summary-card"
+            *ngFor="let card of summaryCards; let i = index"
+            [style.animation-delay.ms]="i * 80"
+          >
+            <div class="card-icon-wrap" [style.background]="card.color + '1a'" [style.border-color]="card.color + '33'">
+              <span class="material-icons-round" [style.color]="card.color">{{ card.icon }}</span>
+            </div>
+            <div class="card-body">
+              <p class="card-label">{{ card.label }}</p>
+              <p class="card-value">{{ card.value }}</p>
+              <p class="card-trend" [class.trend--up]="card.trendUp" [class.trend--down]="!card.trendUp">
+                <span class="material-icons-round">{{ card.trendUp ? 'trending_up' : 'trending_down' }}</span>
+                {{ card.trend }} vs last month
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Borrows Table -->
+      <section class="table-section" aria-labelledby="borrows-heading">
+        <div class="section-header">
+          <h2 id="borrows-heading" class="section-title">Recently Borrowed Books</h2>
+          <button class="btn-text" aria-label="View all borrowed books">
+            View All <span class="material-icons-round">arrow_forward</span>
+          </button>
+        </div>
+
+        <div class="table-wrapper" role="region" aria-label="Borrowed books table" tabindex="0">
+          <table class="data-table" aria-label="Recently borrowed books">
+            <thead>
+              <tr>
+                <th scope="col">Member</th>
+                <th scope="col">Book</th>
+                <th scope="col">Due Date</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of recentBorrows">
+                <td>
+                  <div class="member-cell">
+                    <div class="mini-avatar" aria-hidden="true">{{ row.member.charAt(0) }}</div>
+                    {{ row.member }}
+                  </div>
+                </td>
+                <td class="book-cell">{{ row.book }}</td>
+                <td>{{ row.due }}</td>
+                <td>
+                  <span class="status-badge" [ngClass]="getStatusClass(row.status)">
+                    {{ row.status }}
+                  </span>
+                </td>
+                <td>
+                  <div class="action-btns">
+                    <button class="action-btn" aria-label="View details">
+                      <span class="material-icons-round">visibility</span>
+                    </button>
+                    <button class="action-btn" aria-label="Renew book" *ngIf="row.status === 'ACTIVE'">
+                      <span class="material-icons-round">autorenew</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
